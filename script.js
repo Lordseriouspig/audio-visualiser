@@ -98,11 +98,7 @@ function draw() { // define a function called 'draw'
     for (let i = 0; i < data.length; i++) { // now new frame
         const volume = data[i];
 
-        const hue = 240 - (volume / 255) * 240;
-        const lightness = (volume / 255) * 50;
-
-        waterfall_ctx.fillStyle =
-            `hsl(${hue}, 80%, ${lightness}%)`;
+        waterfall_ctx.fillStyle = getColor(volume)
 
         const y = waterfall.height - (i + 1) * binHeight;
 
@@ -115,4 +111,31 @@ function draw() { // define a function called 'draw'
     }
 
     requestAnimationFrame(draw);
+}
+
+const colors = [
+    [0,   [0, 0, 4]],
+    [64,  [40, 11, 84]],
+    [128, [147, 38, 103]],
+    [192, [221, 81, 58]],
+    [255, [252, 255, 164]]
+];
+
+function getColor(value) {
+    for (let i = 0; i < colors.length - 1; i++) {
+        const [start, startColor] = colors[i];
+        const [end, endColor] = colors[i + 1];
+
+        if (value >= start && value <= end) {
+            const t = (value - start) / (end - start);
+
+            const r = Math.round(startColor[0] + (endColor[0] - startColor[0]) * t);
+            const g = Math.round(startColor[1] + (endColor[1] - startColor[1]) * t);
+            const b = Math.round(startColor[2] + (endColor[2] - startColor[2]) * t);
+
+            return `rgb(${r}, ${g}, ${b})`;
+        }
+    }
+
+    return "rgb(252, 255, 164)";
 }
