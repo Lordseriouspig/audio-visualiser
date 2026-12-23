@@ -30,11 +30,11 @@ em {
     text-align: center;
     padding: 5px
 }
-.title h1, h3 {
+.title h1, h2, h3, h4 {
     margin: 1px
 }
 
-.title h3 {
+.title h3, h4 {
     font-weight: 500;
 }
 
