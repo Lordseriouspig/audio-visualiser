@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <meta charset="UTF-8">
+    <title>Audio Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main>
+        <div class="title">
+            <h1>Audio Visualizations</h1>
+            <h3>an assortment of some audio visualisations yesyes</h3>
+        </div>
+        <div class="main-inputs">
+            <input type="file" id="file" accept="audio/*">
+            <audio id="audio" controls></audio>
+        </div>
+        <div class="settings">
+            <div class="setting">
+                <label for="resolution">Resolution</label>
+                <em id="resolution-label">The number of bars. Currently: 256</em>
+                <input type="range" id="resolution" min="5" max="15" step="1" value="9">
+            </div>
+            <div class="setting">
+                <label for="smoothing">Smoothing</label>
+                <em id="smoothing-label">How much to smooth the graph. Currently: 0.8</em>
+                <input type="range" id="smoothing" min="0" max="0.99" step="0.01" value="0.8">
+            </div>
+        </div>
+        <div class="element">
+            <h2>Visualizer</h2>
+            <canvas id="visualiser" width="800" height="300"></canvas>
+        </div>
+        <div class="element">
+            <h2>Waterfall (spectrogram)</h2>
+            <canvas id="waterfall" width="800" height="300" style="background: black;"></canvas>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

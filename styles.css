@@ -1,0 +1,87 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: #0a0a1e;
+    color: white;
+    font-family: system-ui, sans-serif;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 90%;
+    max-width: 900px;
+    border: 1px solid white;
+    border-radius: 10px;
+    padding: 20px
+}
+
+em {
+    font-size: 0.7em;
+    color: lightgrey;
+}
+
+.title {
+    text-align: center;
+    padding: 5px
+}
+.title h1, h3 {
+    margin: 1px
+}
+
+.title h3 {
+    font-weight: 500;
+}
+
+.main-inputs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px 20px;
+}
+
+.element {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid white;
+    border-radius: 10px;
+    align-items: center;
+    padding: 10px
+}
+
+.settings {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.setting {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2px 20px;
+}
+
+
+#file {}
+
+#file::file-selector-button {
+    background-color: lightgray;
+    color: black;
+    border: none;
+    cursor: pointer;
+    padding: 10px 16px;
+    border-radius: 10px;
+    margin-right: 12px;
+    font-weight: bold;
+}
+
+canvas {
+    color: white;
+    border: 1px solid white;
+}
